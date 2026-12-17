@@ -1,5 +1,9 @@
 # dependence 1.0
 
+* `indeptest()` now evaluates polynomial scores at fractional mid-ranks
+  when `ties = "average"`, instead of truncating them to integer grid rows.
+  This fixes numeric/numeric and factor/numeric polynomial tests; the
+  default tie convention remains `"random"`.
 * First CRAN release.
 * `indeptest()`: test of independence based on the Bartlett ($B_n$) and
   Pillai ($P_n$) statistics, for numeric, integer, logical, character and

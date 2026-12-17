@@ -333,8 +333,14 @@ indeptest.numeric.numeric <- function(x, y,
     BX <- bf(n, p)
     BY <- if (q == p) BX else bf(n, q)
   }
-  U  <- BX[as.integer(rx), , drop = FALSE]
-  V  <- BY[as.integer(ry), , drop = FALSE]
+  # Half-integer mid-ranks must be evaluated, not truncated to grid rows.
+  # Any orthonormal basis of the same polynomial span gives the same test.
+  U  <- if (basis == "poly" && any(rx != floor(rx))) {
+    sqrt(n) * unclass(stats::poly(rx, degree = p))
+  } else BX[as.integer(rx), , drop = FALSE]
+  V  <- if (basis == "poly" && any(ry != floor(ry))) {
+    sqrt(n) * unclass(stats::poly(ry, degree = q))
+  } else BY[as.integer(ry), , drop = FALSE]
   S  <- whiten_cross(U, V, tied)
   B_stat <- NA_real_
   B_pval <- NA_real_
@@ -518,7 +524,9 @@ indeptest.factor.numeric <- function(x, y,
   }
   ry <- rank(y, ties.method = ties)
   B  <- bf(n, q)
-  V  <- B[as.integer(ry), 1:q, drop = FALSE]
+  V  <- if (basis_num == "poly" && any(ry != floor(ry))) {
+    sqrt(n) * unclass(stats::poly(ry, degree = q))
+  } else B[as.integer(ry), 1:q, drop = FALSE]
   if (anyDuplicated(ry) > 0L) {
     V <- V - rep(colMeans(V), each = n)
     V <- t(backsolve(chol(crossprod(V)), t(V), transpose = TRUE))

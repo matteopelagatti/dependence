@@ -1,5 +1,12 @@
 # Replication-materials audit — 26 October 2026
 
+**Follow-up, 28 October 2026:** `07_brain_injury.R` and its README now provide
+a new brain-injury analysis with explicit polynomial mid-ranks. A correction
+to `R/indeptest.R` prevents truncation of fractional ranks in polynomial tests.
+The application uses an order ceiling of 3, reduced to 2 for the three-level
+GOSE variable. The original audit below describes the earlier state; the new
+analysis and manuscript reconciliation should be assessed using the new files.
+
 **Conclusion: `inst/paper` is not yet a complete replication package for the current paper and supplement.** Most central simulation code is present. Several supplementary studies and all three retained applications have source code elsewhere. Some numerical checks still lack an identified generator. Presence of a script is not evidence that it reproduces the published numbers.
 
 This is a source and saved-output audit, not a full rerun. No analysis code, manuscript text, or research data was changed or copied during this audit. The accompanying `replication_source_inventory.csv` records inspected source candidates, their locations relative to the source roots below, and SHA-256 hashes. It does not designate every candidate as the final version.
